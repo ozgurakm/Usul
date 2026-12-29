@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0c0a09">
+    <title>Meşk Usul - Türk Müziği Usul Metronomu</title>
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Meşk Usul">
+    <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="">
+    <link id="appIcon" rel="icon" type="image/png" href="">
+    <link id="webManifest" rel="manifest" href="">
+
+    <style>
+        :root {
+            --stone-950: #0c0a09;
+            --stone-900: #1c1917;
+            --stone-800: #292524;
+            --stone-700: #44403c;
+            --stone-600: #57534e;
+            --stone-500: #78716c;
+            --stone-400: #a8a29e;
+            --stone-300: #d6d3d1;
+            --stone-200: #e7e5e4;
+            --stone-100: #f5f5f4;
+
+            --amber-950: #1a0f02;
+            --amber-800: #92400e;
+            --amber-700: #b45309;
+            --amber-600: #d97706;
+            --amber-500: #f59e0b;
+            --amber-450: #f49d25;
+            --amber-400: #fbbf24;
+
+            --red-950: #450a0a;
+            --red-800: #991b1b;
+            --red-600: #dc2626;
+            --red-500: #ef4444;
+            --red-400: #f87171;
+            --orange-400: #fb923c;
+
+            --blue-950: #172554;
+            --blue-800: #1e40af;
+            --blue-500: #3b82f6;
+            --blue-400: #60a5fa;
+            --cyan-400: #22d3ee;
+
+            --yellow-500: #eab308;
+            --yellow-300: #fde047;
+
+            --emerald-950: #022c22;
+            --emerald-800: #065f46;
+            --emerald-500: #10b981;
+            --emerald-400: #34d399;
+
+            --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-serif: "Cinzel", "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", Georgia, serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            background-color: var(--stone-950);
+            color: var(--stone-100);
+            font-family: var(--font-sans);
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            background-color: var(--stone-950);
+            color: var(--stone-100);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            line-height: 1.45;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        ::selection {
+            background-color: var(--amber-500);
+            color: var(--stone-950);
+        }
+
+        button, select, input {
+            font-family: inherit;
+            touch-action: manipulation;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        /* Animations */
+        @keyframes pulse-dum {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+            50% { transform: scale(1.09); box-shadow: 0 0 24px 8px rgba(239, 68, 68, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        @keyframes pulse-tek {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.75); }
+            50% { transform: scale(1.09); box-shadow: 0 0 24px 8px rgba(59, 130, 246, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+        @keyframes pulse-te {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.7); }
+            50% { transform: scale(1.06); box-shadow: 0 0 18px 6px rgba(234, 179, 8, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+        }
+
+        .active-beat-dum {
+            animation: pulse-dum 0.25s ease-out;
+            background-color: var(--red-500) !important;
+            color: #ffffff !important;
+            border-color: var(--red-400) !important;
+        }
+        .active-beat-tek {
+            animation: pulse-tek 0.25s ease-out;
+            background-color: var(--blue-500) !important;
+            color: #ffffff !important;
+            border-color: var(--blue-400) !important;
+        }
+        .active-beat-te {
+            animation: pulse-te 0.25s ease-out;
+            background-color: var(--yellow-500) !important;
+            color: #000000 !important;
+            border-color: var(--yellow-300) !important;
+        }
+        .active-beat-ta {
+            animation: pulse-te 0.25s ease-out;
+            background-color: var(--emerald-500) !important;
+            color: #ffffff !important;
+            border-color: var(--emerald-400) !important;
+        }
+
+        /* Header */
+        .app-header {
+            border-bottom: 1px solid var(--stone-800);
+            background-color: rgba(28, 25, 23, 0.9);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        .header-inner {
+            max-width: 56rem;
+            margin: 0 auto;
+            padding: 0.55rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .brand-badge {
+            width: 2.15rem;
+            height: 2.15rem;
+            border-radius: 9999px;
+            background: linear-gradient(to top right, var(--amber-700), var(--amber-500));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--stone-950);
+            box-shadow: 0 8px 14px -3px rgba(120, 53, 15, 0.45);
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--amber-500);
+            line-height: 1.15;
+        }
+
+        .brand-subtitle {
+            font-size: 0.7rem;
+            color: var(--stone-400);
+        }
+
+        .info-btn {
+            color: var(--stone-400);
+            padding: 0.4rem;
+            border-radius: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .info-btn:hover, .info-btn:active {
+            color: var(--amber-400);
+            background-color: var(--stone-800);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 56rem;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0.85rem 1rem 1.2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .card {
+            background-color: rgba(28, 25, 23, 0.92);
+            border: 1px solid var(--stone-800);
+            border-radius: 0.9rem;
+            padding: 0.95rem 1rem;
+            box-shadow: 0 14px 22px -6px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Visualizer Card */
+        .visualizer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .usul-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 0.2rem 0.55rem;
+            border-radius: 9999px;
+            background-color: rgba(26, 15, 2, 0.85);
+            color: var(--amber-400);
+            border: 1px solid rgba(146, 64, 14, 0.55);
+        }
+
+        .usul-title {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--stone-100);
+            margin-top: 0.25rem;
+            line-height: 1.15;
+        }
+
+        .time-sig {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--amber-500);
+            white-space: nowrap;
+        }
+
+        /* Çift Kudüm Kâsesi */
+        .kudum-stage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.25rem;
+            margin: 0.4rem 0 0.55rem;
+            padding: 0.6rem 0.85rem;
+            background: radial-gradient(circle at center, rgba(41, 37, 36, 0.65) 0%, rgba(12, 10, 9, 0.72) 100%);
+            border-radius: 0.75rem;
+            border: 1px solid rgba(68, 64, 60, 0.45);
+        }
+
+        .kudum-drum-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            max-width: 150px;
+        }
+
+        .drum-bowl {
+            position: relative;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #f5efe6 0%, #d6c5ae 65%, #9c8265 100%);
+            border: 4px solid #92400e;
+            box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.45), 0 6px 14px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, border-color 0.08s ease-out;
+            user-select: none;
+            -webkit-user-select: none;
+            cursor: pointer;
+        }
+
+        .drum-bowl-left {
+            width: 74px;
+            height: 74px;
+        }
+
+        .drum-bowl-right {
+            width: 88px;
+            height: 88px;
+        }
+
+        .drum-hand-tag {
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: #292524;
+            text-transform: uppercase;
+        }
+
+        .drum-stroke-tag {
+            font-family: var(--font-serif);
+            font-size: 0.88rem;
+            font-weight: 900;
+            color: #0c0a09;
+            min-height: 1.2rem;
+        }
+
+        .drum-hit-right-dum {
+            transform: scale(0.92);
+            border-color: var(--red-500);
+            box-shadow: 0 0 26px rgba(239, 68, 68, 0.85), inset 0 0 18px rgba(239, 68, 68, 0.45);
+        }
+
+        .drum-hit-right-ta {
+            transform: scale(0.93);
+            border-color: var(--emerald-400);
+            box-shadow: 0 0 22px rgba(16, 185, 129, 0.8), inset 0 0 16px rgba(16, 185, 129, 0.4);
+        }
+
+        .drum-hit-left-tek {
+            transform: scale(0.92);
+            border-color: var(--blue-500);
+            box-shadow: 0 0 26px rgba(59, 130, 246, 0.85), inset 0 0 18px rgba(59, 130, 246, 0.45);
+        }
+
+        .drum-hit-left-te {
+            transform: scale(0.94);
+            border-color: var(--yellow-500);
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.8), inset 0 0 14px rgba(234, 179, 8, 0.35);
+        }
+
+        .beats-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            min-height: 76px;
+            padding: 0.65rem;
+            background-color: rgba(12, 10, 9, 0.65);
+            border-radius: 0.75rem;
+            border: 1px solid rgba(41, 37, 36, 0.85);
+        }
+
+        .beat-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.45rem 0.55rem;
+            border-radius: 0.65rem;
+            border: 1px solid var(--stone-700);
+            min-width: 64px;
+            transition: transform 0.1s ease, background-color 0.1s ease, border-color 0.1s ease;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .stroke-dum {
+            background-color: rgba(69, 10, 10, 0.45);
+            color: var(--orange-400);
+            border-color: rgba(153, 27, 27, 0.65);
+        }
+        .stroke-tek {
+            background-color: rgba(23, 37, 84, 0.45);
+            color: var(--cyan-400);
+            border-color: rgba(30, 64, 175, 0.65);
+        }
+        .stroke-te {
+            background-color: rgba(41, 37, 36, 0.85);
+            color: var(--stone-300);
+            border-color: rgba(68, 64, 60, 0.7);
+        }
+        .stroke-ta {
+            background-color: rgba(2, 44, 34, 0.45);
+            color: var(--emerald-400);
+            border-color: rgba(6, 95, 70, 0.65);
+        }
+
+        .beat-top-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.3rem;
+            margin-bottom: 0.12rem;
+        }
+
+        .beat-num {
+            font-size: 0.64rem;
+            color: var(--stone-500);
+            font-family: var(--font-mono);
+        }
+
+        .hand-badge {
+            font-size: 0.58rem;
+            font-weight: 800;
+            padding: 0.05rem 0.3rem;
+            border-radius: 0.25rem;
+            letter-spacing: 0.04em;
+        }
+
+        .hand-right {
+            background-color: rgba(239, 68, 68, 0.22);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+        }
+
+        .hand-left {
+            background-color: rgba(59, 130, 246, 0.22);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.45);
+        }
+
+        .beat-label {
+            font-weight: 700;
+            font-size: 0.92rem;
+            line-height: 1.15;
+        }
+
+        /* Controls Grid */
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.85rem;
+        }
+
+        .panel-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.85rem;
+        }
+
+        .tempo-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .section-label {
+            font-size: 0.68rem;
+            color: var(--stone-400);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            display: block;
+        }
+
+        .bpm-row {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-top: 0.1rem;
+        }
+
+        .bpm-number {
+            font-size: 2.15rem;
+            font-weight: 900;
+            color: var(--amber-500);
+            font-family: var(--font-serif);
+            line-height: 1;
+        }
+
+        .bpm-desc {
+            font-size: 0.8rem;
+            color: var(--stone-400);
+        }
+
+        .tap-btn {
+            padding: 0.5rem 0.85rem;
+            background-color: var(--stone-800);
+            border: 1px solid var(--stone-700);
+            border-radius: 0.65rem;
+            font-weight: 600;
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            color: var(--stone-100);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            transition: background-color 0.12s, color 0.12s, transform 0.08s;
+        }
+
+        .tap-btn:hover { background-color: var(--stone-700); }
+        .tap-btn:active {
+            background-color: var(--amber-600);
+            color: var(--stone-950);
+            transform: scale(0.97);
+        }
+
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .step-btn {
+            width: 2.35rem;
+            height: 2.35rem;
+            border-radius: 0.65rem;
+            background-color: var(--stone-800);
+            border: 1px solid var(--stone-700);
+            color: var(--stone-200);
+            font-weight: 700;
+            font-size: 1.15rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.12s, transform 0.08s;
+        }
+
+        .step-btn:hover { background-color: var(--stone-700); }
+        .step-btn:active { transform: scale(0.95); }
+
+        /* Range Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            flex-grow: 1;
+            height: 28px;
+            cursor: pointer;
+            touch-action: pan-y;
+        }
+
+        input[type="range"]:focus {
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 7px;
+            background: #374151;
+            border-radius: 4px;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: var(--amber-500);
+            margin-top: -7.5px;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.55);
+            border: 2px solid #fef3c7;
+        }
+
+        input[type="range"]::-moz-range-track {
+            width: 100%;
+            height: 7px;
+            background: #374151;
+            border-radius: 4px;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: var(--amber-500);
+            border: 2px solid #fef3c7;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.55);
+        }
+
+        .presets-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.4rem;
+        }
+
+        .tempo-preset {
+            padding: 0.4rem 0.2rem;
+            font-size: 0.7rem;
+            background-color: rgba(41, 37, 36, 0.75);
+            border: 1px solid rgba(68, 64, 60, 0.65);
+            border-radius: 0.5rem;
+            color: var(--stone-200);
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+
+        .tempo-preset:hover, .tempo-preset:active {
+            background-color: rgba(217, 119, 6, 0.3);
+            border-color: var(--amber-600);
+        }
+
+        .play-btn {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: linear-gradient(to right, var(--amber-600), var(--amber-500));
+            color: var(--stone-950);
+            font-weight: 800;
+            font-size: 1.08rem;
+            letter-spacing: 0.04em;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(217, 119, 6, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            transition: transform 0.1s, filter 0.15s;
+        }
+
+        .play-btn:hover { filter: brightness(1.06); }
+        .play-btn:active { transform: scale(0.99); }
+
+        .play-btn.is-playing {
+            background: linear-gradient(to right, var(--red-600), var(--red-500));
+            color: #ffffff;
+            box-shadow: 0 10px 15px -3px rgba(220, 38, 38, 0.3);
+        }
+
+        /* Select Dropdown */
+        .select-wrapper {
+            position: relative;
+            margin-top: 0.4rem;
+        }
+
+        .usul-select {
+            width: 100%;
+            -webkit-appearance: none;
+            appearance: none;
+            background-color: var(--stone-800);
+            border: 1px solid var(--stone-700);
+            border-radius: 0.7rem;
+            padding: 0.65rem 2.35rem 0.65rem 0.9rem;
+            color: var(--stone-100);
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .usul-select:focus {
+            outline: none;
+            border-color: var(--amber-500);
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+        }
+
+        .select-arrow {
+            position: absolute;
+            right: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: var(--amber-500);
+        }
+
+        /* Sound Type Selector */
+        .audio-settings {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            border-top: 1px solid var(--stone-800);
+            padding-top: 0.7rem;
+        }
+
+        .param-row {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .param-icon {
+            color: var(--stone-400);
+            width: 1.1rem;
+            height: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .param-label {
+            font-size: 0.75rem;
+            color: var(--stone-300);
+            width: 4rem;
+            flex-shrink: 0;
+        }
+
+        .sound-modes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.45rem;
+            flex-grow: 1;
+        }
+
+        .sound-mode-btn {
+            padding: 0.42rem 0.5rem;
+            font-size: 0.74rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--stone-700);
+            background-color: var(--stone-800);
+            color: var(--stone-300);
+            transition: all 0.15s;
+        }
+
+        .sound-mode-btn.active {
+            background-color: var(--amber-600);
+            color: var(--stone-950);
+            font-weight: 700;
+            border-color: var(--amber-500);
+        }
+
+        /* Educational Section */
+        .edu-card {
+            background-color: rgba(28, 25, 23, 0.72);
+            border: 1px solid rgba(41, 37, 36, 0.9);
+            border-radius: 0.9rem;
+            padding: 1rem 1.15rem;
+            font-size: 0.86rem;
+            color: var(--stone-300);
+            line-height: 1.62;
+        }
+
+        .edu-title {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            color: var(--amber-500);
+            font-size: 0.98rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .edu-meta-list {
+            margin-top: 0.6rem;
+            padding-top: 0.6rem;
+            border-top: 1px solid rgba(68, 64, 60, 0.45);
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            font-size: 0.8rem;
+            color: var(--stone-400);
+        }
+
+        .edu-meta-list strong {
+            color: var(--stone-200);
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.82);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.hidden {
+            display: none;
+        }
+
+        .modal-card {
+            background-color: var(--stone-900);
+            border: 1px solid var(--stone-800);
+            border-radius: 1rem;
+            max-width: 28rem;
+            width: 100%;
+            padding: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--stone-800);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            color: var(--amber-500);
+            font-size: 1.1rem;
+        }
+
+        .modal-body {
+            font-size: 0.8rem;
+            color: var(--stone-300);
+            line-height: 1.6;
+            max-height: 62vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .modal-divider {
+            border: none;
+            border-top: 1px solid var(--stone-800);
+            margin: 0.25rem 0;
+        }
+
+        .modal-note {
+            color: var(--stone-400);
+            font-style: italic;
+        }
+
+        /* Elegant Author Footer */
+        .app-footer {
+            border-top: 1px solid rgba(68, 64, 60, 0.4);
+            background-color: rgba(12, 10, 9, 0.95);
+            padding: 0.8rem 1rem 1rem;
+        }
+
+        .footer-inner {
+            max-width: 56rem;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .footer-meta {
+            font-size: 0.7rem;
+            color: var(--stone-500);
+            letter-spacing: 0.02em;
+        }
+
+        .credit-badge {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.32rem 0.8rem;
+            border-radius: 0.65rem;
+            background: rgba(28, 25, 23, 0.9);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .credit-ornament {
+            color: var(--amber-500);
+            font-size: 0.72rem;
+            opacity: 0.85;
+        }
+
+        .credit-text-group {
+            display: flex;
+            align-items: baseline;
+            gap: 0.4rem;
+        }
+
+        .credit-role {
+            font-size: 0.65rem;
+            color: var(--stone-400);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+        }
+
+        .credit-author {
+            font-family: var(--font-serif);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--amber-400);
+        }
+
+        /* Responsive Desktop Layout */
+        @media (min-width: 768px) {
+            .brand-title { font-size: 1.2rem; }
+            .main-container { padding: 1.15rem 1rem 1.5rem; gap: 1.15rem; }
+            .card { padding: 1.2rem 1.35rem; }
+            .usul-title { font-size: 1.7rem; }
+            .time-sig { font-size: 2rem; }
+            .drum-bowl-left { width: 84px; height: 84px; }
+            .drum-bowl-right { width: 100px; height: 100px; }
+            .beats-container { gap: 0.65rem; }
+            .beat-label { font-size: 1.05rem; }
+            .controls-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+            .bpm-number { font-size: 2.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand-group">
+                <div class="brand-badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <ellipse cx="12" cy="7" rx="8" ry="3.5"></ellipse>
+                        <path d="M4 7v5c0 4.4 3.6 8 8 8s8-3.6 8-8V7"></path>
+                        <path d="M5.5 11.5l13 2.5"></path>
+                        <path d="M18.5 11.5l-13 2.5"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-title">MEŞK USUL</h1>
+                    <p class="brand-subtitle">Kudüm &amp; Usul Metronomu</p>
+                </div>
+            </div>
+            <button id="infoBtn" class="info-btn" title="Usul Bilgisi" aria-label="Usul Bilgisi">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+
+        <!-- Rhythm Visualizer Box -->
+        <section class="card">
+            <div class="visualizer-header">
+                <div>
+                    <span id="usulCategory" class="usul-badge">Basit Usûl (2 Vuruş)</span>
+                    <h2 id="usulTitle" class="usul-title">Nîm Sofyân</h2>
+                </div>
+                <div style="text-align: right;">
+                    <span id="timeSigDisplay" class="time-sig">2/4</span>
+                </div>
+            </div>
+
+            <!-- İnteraktif Çift Kâse -->
+            <div class="kudum-stage" aria-label="Sağ ve Sol El Kudüm Kâseleri">
+                <div class="kudum-drum-unit">
+                    <div id="leftDrumBowl" class="drum-bowl drum-bowl-left" title="Sol El Kâsesi">
+                        <span class="drum-hand-tag">SOL EL</span>
+                        <span id="leftDrumStroke" class="drum-stroke-tag">—</span>
+                    </div>
+                </div>
+
+                <div class="kudum-drum-unit">
+                    <div id="rightDrumBowl" class="drum-bowl drum-bowl-right" title="Sağ El Kâsesi">
+                        <span class="drum-hand-tag">SAĞ EL</span>
+                        <span id="rightDrumStroke" class="drum-stroke-tag">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beat Boxes Display Container -->
+            <div id="beatsContainer" class="beats-container"></div>
+        </section>
+
+        <!-- Main Controls Panel -->
+        <section class="controls-grid">
+
+            <!-- Tempo & Play Control -->
+            <div class="card panel-box">
+                <div class="tempo-top">
+                    <div>
+                        <span class="section-label">TEMPO (BPM)</span>
+                        <div class="bpm-row">
+                            <span id="bpmValue" class="bpm-number">120</span>
+                            <span class="bpm-desc" id="tempoSpeedText">Yürük (Hızlı)</span>
+                        </div>
+                    </div>
+                    <button id="tapTempoBtn" type="button" class="tap-btn">TAP TEMPO</button>
+                </div>
+
+                <!-- Tempo Slider & Quick Modifiers -->
+                <div class="slider-group">
+                    <div class="slider-row">
+                        <button id="bpmMinus" type="button" class="step-btn" aria-label="Tempoyu Azalt">-</button>
+                        <input type="range" id="bpmSlider" min="30" max="300" value="120" aria-label="Tempo Kaydırıcı">
+                        <button id="bpmPlus" type="button" class="step-btn" aria-label="Tempoyu Artır">+</button>
+                    </div>
+
+                    <!-- Speed Preset Buttons -->
+                    <div class="presets-grid">
+                        <button type="button" class="tempo-preset" data-bpm="60">Ağır (60)</button>
+                        <button type="button" class="tempo-preset" data-bpm="90">Orta (90)</button>
+                        <button type="button" class="tempo-preset" data-bpm="120">Yürük (120)</button>
+                        <button type="button" class="tempo-preset" data-bpm="160">Hızlı (160)</button>
+                    </div>
+                </div>
+
+                <!-- Play/Stop Big Button -->
+                <button id="playBtn" type="button" class="play-btn">
+                    <span id="playIcon" style="display: inline-flex; align-items: center;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                        </svg>
+                    </span>
+                    <span id="playText">BAŞLAT</span>
+                </button>
+            </div>
+
+            <!-- Usul Selection & Sound Mode -->
+            <div class="card panel-box">
+                <div>
+                    <label for="usulSelect" class="section-label">USUL SEÇİMİ (2-10 ZAMANLI)</label>
+                    <div class="select-wrapper">
+                        <select id="usulSelect" class="usul-select"></select>
+                        <span class="select-arrow" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Sound Type Selector -->
+                <div class="audio-settings">
+                    <div class="param-row">
+                        <svg class="param-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <span class="param-label">Tını Tipi</span>
+                        <div class="sound-modes">
+                            <button id="soundKudum" type="button" class="sound-mode-btn active">Geleneksel Kudüm</button>
+                            <button id="soundBendir" type="button" class="sound-mode-btn">Bendir / Tok</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Educational Usul Card -->
+        <section class="edu-card">
+            <h3 class="edu-title">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                <span id="infoUsulName">Nîm Sofyân Usulü Hakkında</span>
+            </h3>
+            <p id="infoUsulDesc"></p>
+            <div class="edu-meta-list">
+                <div><strong>Velvelesiz Kalıp:</strong> <span id="infoUsulFormula"></span></div>
+                <div><strong>İcra ve Kullanım Alanı:</strong> <span id="infoUsulUsage"></span></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Info -->
+    <div id="infoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalHeading" class="modal-title">Meşk Usul &amp; Ritim Rehberi</h3>
+                <button id="closeModal" type="button" class="info-btn" aria-label="Kapat">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Sağ El (Büyük Kâse):</strong> Düm, Ta ve Ka darpları sağ eldeki zahme ile büyük kâseye vurulur.</p>
+                <p><strong>Sol El (Küçük Kâse):</strong> Tek, Te ve Ke darpları sol eldeki zahme ile küçük kâseye vurulur.</p>
+                <p><strong>Basit Usûller:</strong> Nîm Sofyân (2 vuruş) ve Semâî (3 vuruş) gibi temel ritim kalıplarıdır.</p>
+                <p><strong>Birleşik Usûller:</strong> Basit usûllerin farklı kombinasyonlarla bir ölçü içinde birleştirilmesiyle elde edilir.</p>
+                <p><strong>TE EK (2x) / TE E EK (3x):</strong> İki veya üç birimlik süreyi tek uzun darp halinde tutan birleşik hecelerdir.</p>
+                <hr class="modal-divider">
+                <p class="modal-note">Kâselerin üzerine dokunarak sağ ve sol el vuruşlarını tek tek de dinleyebilirsiniz. Uygulama tamamen çevrimdışı çalışır.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-inner">
+            <p class="footer-meta">Meşk Usul &copy; 2026 &bull; Çevrimdışı Web &amp; Mobil Sürüm</p>
+            <div class="credit-badge">
+                <span class="credit-ornament" aria-hidden="true">&#10022;</span>
+                <div class="credit-text-group">
+                    <span class="credit-role">Tasarım &amp; Geliştirme:</span>
+                    <span class="credit-author">ÖZGÜR AKMAN</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // ==========================================
+        // 1. USUL DEFINITIONS
+        // ==========================================
+        const USULLER = [
+            {
+                id: "nim_sofyan",
+                name: "Nîm Sofyân",
+                timeSig: "2/4",
+                category: "Basit Usûl (2 Vuruş)",
+                formula: "DÜM + TEK",
+                desc: "İki zamanlı temel basit usûldür. Güçlü ilk zamanda büyük kâsede sağ el ile DÜM, zayıf ikinci zamanda küçük kâsede sol el ile TEK vurularak icra edilir.",
+                usage: "Saz semâîlerinin ağır bölümlerinde, peşrevlerde, şarkılarda ve çocuk/okul ilahilerinde sıkça görülür; pek çok birleşik usûlün yapı taşıdır.",
+                beats: [
+                    { type: "dum", label: "DÜM", duration: 1 },
+                    { type: "tek", label: "TEK", duration: 1 }
+                ]
+            },
+            {
+                id: "semai",
+                name: "Semâî",
+                timeSig: "3/4",
+                category: "Basit Usûl (3 Vuruş)",
+                formula: "DÜM + TEK + TEK",
+                desc: "Üç zamanlı basit usûldür. İlk zamanda sağ el ile DÜM, takip eden iki zamanda sol el ile art arda iki TEK darpı vurulur.",
+                usage: "Klasik Türk müziği formlarında, şarkılarda, türkülerde ve birleşik usûllerin (örneğin Devr-i Hîndî ve Müsemmen'in) bünyesinde yer alır.",
+                beats: [
+                    { type: "dum", label: "DÜM", duration: 1 },
+                    { type: "tek", label: "TEK", duration: 1 },
+                    { type: "tek", label: "TEK", duration: 1 }
+                ]
+            },
+            {
+                id: "sofyan",
+                name: "Sofyân",
+                timeSig: "4/4",
+                category: "Birleşik Usûl (4 Vuruş)",
+                formula: "DÜÜM + TE + KE",
+                desc: "İki Nîm Sofyân'ın birleşmesiyle oluşan dört zamanlı usûldür. İlk iki birimlik sürede sağ el ile uzatılan DÜÜM, üçüncü ve dördüncü birimlerde sol el ile TE ve KE vuruşları gelir.",
+                usage: "Şarkılarda, ilahilerde, zikir ve ayin-i şeriflerin bazı bölümlerinde ve halk ezgilerinde en yaygın kullanılan usûllerden biridir.",
+                beats: [
+                    { type: "dum", label: "DÜÜM", duration: 2 },
+                    { type: "te",  label: "TE",   duration: 1 },
+                    { type: "ke",  label: "KE",   duration: 1 }
+                ]
+            },
+            {
+                id: "turk_aksagi",
+                name: "Türk Aksağı",
+                timeSig: "5/4",
+                category: "Birleşik Usûl (5 Vuruş)",
+                formula: "DÜÜM + TE EK + TEK (2+2+1)",
+                desc: "Beş zamanlı birleşik usûldür; 2+2+1 şeklinde gruplanır. İki birimlik DÜÜM (Sağ) ve iki birimlik TE EK (Sol) ardından tek birimlik hızlı TEK (Sol) ile aksaklığı hissettirir.",
+                usage: "Halk müziğinden klasik bestelere kadar geniş bir alanda kullanılır; özellikle hareketli şarkı ve türkülerin karakteristik akışını sağlar.",
+                beats: [
+                    { type: "dum", label: "DÜÜM",  duration: 2 },
+                    { type: "te",  label: "TE EK", duration: 2 },
+                    { type: "tek", label: "TEK",   duration: 1 }
+                ]
+            },
+            {
+                id: "yoruk_semai",
+                name: "Yürük Semâî",
+                timeSig: "6/8",
+                category: "Birleşik Usûl (6 Vuruş)",
+                formula: "DÜM, TEK, TEK, DÜM, TE EK",
+                desc: "Altı sekizlik birleşik usûldür. DÜM - TEK - TEK üçlüsünü ikinci yarısında DÜM - TE EK (2 birim) kalıbı izler; akıcı ve yürük bir ritim karakteri taşır.",
+                usage: "Saz semâîlerinin dördüncü hanelerinde, peşrevlerde ve hareketli şarkı formlarında canlılık katmak için tercih edilir.",
+                beats: [
+                    { type: "dum", label: "DÜM",   duration: 1 },
+                    { type: "tek", label: "TEK",   duration: 1 },
+                    { type: "tek", label: "TEK",   duration: 1 },
+                    { type: "dum", label: "DÜM",   duration: 1 },
+                    { type: "te",  label: "TE EK", duration: 2 }
+                ]
+            },
+            {
+                id: "devri_hindi",
+                name: "Devr-î Hîndî",
+                timeSig: "7/8",
+                category: "Birleşik Usûl (7 Vuruş)",
+                formula: "Semâî + Sofyân = DÜM, TEK, TEK, DÜ ÜM, TE EK",
+                desc: "Yedi sekizlik birleşik usûldür; 3+2+2 yapısına dayanır. Önce üç zamanlı DÜM - TEK - TEK gelir, ardından ikişer birimlik DÜ ÜM (Sağ) ve TE EK (Sol) ile tamamlanır.",
+                usage: "Klasik şarkı ve saz eserlerinin yanı sıra tasavvuf müziğinde ve ritmik çeşitlilik aranan eserlerde sıkça karşımıza çıkar.",
+                beats: [
+                    { type: "dum", label: "DÜM",   duration: 1 },
+                    { type: "tek", label: "TEK",   duration: 1 },
+                    { type: "tek", label: "TEK",   duration: 1 },
+                    { type: "dum", label: "DÜ ÜM", duration: 2 },
+                    { type: "te",  label: "TE EK", duration: 2 }
+                ]
+            },
+            {
+                id: "devri_turan",
+                name: "Devr-î Turan",
+                timeSig: "7/8",
+                category: "Birleşik Usûl (7 Vuruş)",
+                formula: "2 Nîm Sofyân + Semâî = DÜ ÜM, TE EK, TE E EK",
+                desc: "Yedi sekizlik birleşik usûldür; 2+2+3 şeklinde bölünür. İkişer birimlik DÜ ÜM (Sağ) ve TE EK (Sol) vuruşlarının ardından üç birimlik TE E EK (Sol) ile ölçüyü kapatır.",
+                usage: "Devr-i Hîndî'ye kıyasla sondaki üç zamanlı uzatması sayesinde daha geniş nefesli ve tok bir ritim duyumu verir.",
+                beats: [
+                    { type: "dum", label: "DÜ ÜM",   duration: 2 },
+                    { type: "te",  label: "TE EK",   duration: 2 },
+                    { type: "te",  label: "TE E EK", duration: 3 }
+                ]
+            },
+            {
+                id: "duyek",
+                name: "Düyek",
+                timeSig: "8/8",
+                category: "Birleşik Usûl (8 Vuruş)",
+                formula: "2 Sofyân = DÜM, TE EK, TEK, DÜ ÜM, TE EK",
+                desc: "Sekiz zamanlı birleşik usûldür; iki Sofyân'ın birleşiminden doğar. İlk yarıda DÜM - TE EK - TEK, ikinci yarıda DÜ ÜM - TE EK dengesiyle ilerler.",
+                usage: "Türk müziğinin en köklü ve yaygın usûllerindendir; peşrevlerde, semâîlerde, şarkılarda ve ilahilerde ağır veya yürük hızlarda kullanılır.",
+                beats: [
+                    { type: "dum", label: "DÜM",   duration: 1 },
+                    { type: "te",  label: "TE EK", duration: 2 },
+                    { type: "tek", label: "TEK",   duration: 1 },
+                    { type: "dum", label: "DÜ ÜM", duration: 2 },
+                    { type: "te",  label: "TE EK", duration: 2 }
+                ]
+            },
+            {
+                id: "musemmen",
+                name: "Müsemmen",
+                timeSig: "8/8",
+                category: "Birleşik Usûl (8 Vuruş)",
+                formula: "Semâî + Nîm Sofyân + Semâî = DÜ Ü ÜM, TE EK, TE E EK",
+                desc: "Sekiz zamanlı birleşik usûldür; 3+2+3 yapısında icra edilir. Üç birimlik DÜ Ü ÜM (Sağ) ve iki birimlik TE EK (Sol) ardından üç birimlik TE E EK (Sol) ile tamamlanır.",
+                usage: "Özellikle peşrevlerde, kâr ve beste gibi büyük formlarda ölçünün geniş ve ağırbaşlı duyurulmasını sağlar.",
+                beats: [
+                    { type: "dum", label: "DÜ Ü ÜM", duration: 3 },
+                    { type: "te",  label: "TE EK",   duration: 2 },
+                    { type: "te",  label: "TE E EK", duration: 3 }
+                ]
+            },
+            {
+                id: "aksak",
+                name: "Aksak",
+                timeSig: "9/8",
+                category: "Birleşik Usûl (9 Vuruş)",
+                formula: "Sofyân + Türk Aksağı = DÜ ÜM, TE, KE, DÜ ÜM, TE EK, TEK",
+                desc: "Dokuz sekizlik en tanınmış usûldür; 2+2+2+3 (veya Sofyân + Türk Aksağı) mantığıyla işler. DÜ ÜM - TE - KE ardından gelen DÜ ÜM - TE EK - TEK dizilimi tipik aksak yürüyüşünü verir.",
+                usage: "Hem sanat müziği şarkılarında hem de halk türkülerinde ve zeybek/oyun havalarında çok geniş bir repertuvara sahiptir.",
+                beats: [
+                    { type: "dum", label: "DÜ ÜM", duration: 2 },
+                    { type: "te",  label: "TE",    duration: 1 },
+                    { type: "ke",  label: "KE",    duration: 1 },
+                    { type: "dum", label: "DÜ ÜM", duration: 2 },
+                    { type: "te",  label: "TE EK", duration: 2 },
+                    { type: "tek", label: "TEK",   duration: 1 }
+                ]
+            },
+            {
+                id: "evfer",
+                name: "Evfer",
+                timeSig: "9/8",
+                category: "Birleşik Usûl (9 Vuruş)",
+                formula: "Sofyân + Türk Aksağı = DÜ ÜM, TE, KE, DÜ ÜM, TEK, TE EK",
+                desc: "Dokuz zamanlı birleşik usûldür. Aksak ile aynı toplam süreyi paylaşsa da son bölümde TEK (1) ve TE EK (2) sıralamasıyla farklı bir vurgu dengesi kurar.",
+                usage: "Klasik Türk müziğinde özellikle peşrev ve saz semâîlerinde zarif ve akıcı bir ritim zemini oluşturur.",
+                beats: [
+                    { type: "dum", label: "DÜ ÜM", duration: 2 },
+                    { type: "te",  label: "TE",    duration: 1 },
+                    { type: "ke",  label: "KE",    duration: 1 },
+                    { type: "dum", label: "DÜ ÜM", duration: 2 },
+                    { type: "tek", label: "TEK",   duration: 1 },
+                    { type: "te",  label: "TE EK", duration: 2 }
+                ]
+            },
+            {
+                id: "raks_aksagi",
+                name: "Raks Aksağı",
+                timeSig: "9/8",
+                category: "Birleşik Usûl (9 Vuruş)",
+                formula: "Türk Aksağı + Sofyân = DÜ ÜM, TE E EK, DÜ ÜM, TE EK",
+                desc: "Dokuz sekizlik birleşik usûldür. DÜ ÜM (2) ve TE E EK (3) kalıbını ikinci yarıda DÜ ÜM (2) ve TE EK (2) takip eder; dans ve hareket hissi ön plandadır.",
+                usage: "Neşeli, kıvrak ve raks niteliğindeki eserlerde ritmin coşkusunu öne çıkarmak için kullanılır.",
+                beats: [
+                    { type: "dum", label: "DÜ ÜM",   duration: 2 },
+                    { type: "te",  label: "TE E EK", duration: 3 },
+                    { type: "dum", label: "DÜ ÜM",   duration: 2 },
+                    { type: "te",  label: "TE EK",   duration: 2 }
+                ]
+            },
+            {
+                id: "oynak",
+                name: "Oynak",
+                timeSig: "9/8",
+                category: "Birleşik Usûl (9 Vuruş)",
+                formula: "Semâî + Yürük Semâî = DÜM, TEK, TEK, DÜ ÜM, TE EK, TE EK",
+                desc: "Dokuz sekizlik hareketli birleşik usûldür. Başta DÜM - TEK - TEK (3) ardından DÜ ÜM (2) ve iki adet TE EK (2+2) ile kıvrak bir ritim oluşturur.",
+                usage: "Şen, hareketli ve oyun havası karakterindeki şarkı ve köçekçe/oynak eserlerde yaygın olarak icra edilir.",
+                beats: [
+                    { type: "dum", label: "DÜM",   duration: 1 },
+                    { type: "tek", label: "TEK",   duration: 1 },
+                    { type: "tek", label: "TEK",   duration: 1 },
+                    { type: "dum", label: "DÜ ÜM", duration: 2 },
+                    { type: "te",  label: "TE EK", duration: 2 },
+                    { type: "te",  label: "TE EK", duration: 2 }
+                ]
+            },
+            {
+                id: "aksak_semai",
+                name: "Aksak Semâî",
+                timeSig: "10/8",
+                category: "Birleşik Usûl (10 Vuruş)",
+                formula: "2 Türk Aksağı = DÜ ÜM, TE, KA A, DÜ ÜM, TE EK, TEK",
+                desc: "On sekizlik birleşik usûldür; iki Türk Aksağı'nın birleşiminden oluşur. Sağ eldeki KA A vuruşu ve sol eldeki TE EK - TEK bitişi ile kendine özgü bir salınım yaratır.",
+                usage: "Klasik şarkıların, semâîlerin ve saz eserlerinin en önemli on zamanlı usûllerindendir; ağır ve yürük tempolarda icra edilir.",
+                beats: [
+                    { type: "dum", label: "DÜ ÜM", duration: 2 },
+                    { type: "te",  label: "TE",    duration: 1 },
+                    { type: "ta",  label: "KA A",  duration: 2 },
+                    { type: "dum", label: "DÜ ÜM", duration: 2 },
+                    { type: "te",  label: "TE EK", duration: 2 },
+                    { type: "tek", label: "TEK",   duration: 1 }
+                ]
+            },
+            {
+                id: "lenk_fahte",
+                name: "Lenk Fahte",
+                timeSig: "10/8",
+                category: "Birleşik Usûl (10 Vuruş)",
+                formula: "Türk Aksağı + Semâî + Nîm Sofyân = DÜ ÜM, TE E EK, DÜM, TE EK, TE, KE",
+                desc: "On sekizlik birleşik usûldür. DÜ ÜM (2) ve TE E EK (3) ile başlayan ilk beşliyi, DÜM - TE EK - TE - KE dizilimi izleyerek zengin ve çok katmanlı bir ritim kurar.",
+                usage: "Klasik repertuvarda özellikle peşrev, beste ve şarkı formlarında incelikli ritmik yapısıyla öne çıkar.",
+                beats: [
+                    { type: "dum", label: "DÜ ÜM",   duration: 2 },
+                    { type: "te",  label: "TE E EK", duration: 3 },
+                    { type: "dum", label: "DÜM",     duration: 1 },
+                    { type: "te",  label: "TE EK",   duration: 2 },
+                    { type: "te",  label: "TE",      duration: 1 },
+                    { type: "ke",  label: "KE",      duration: 1 }
+                ]
+            },
+            {
+                id: "curcuna",
+                name: "Curcuna",
+                timeSig: "10/8",
+                category: "Birleşik Usûl (10 Vuruş)",
+                formula: "2 Türk Aksağı = DÜ ÜM, TE, KA A, DÜ ÜM, TE EK, TEK",
+                desc: "On sekizlik birleşik usûldür; vuruş yapısı Aksak Semâî ile aynı olmakla birlikte genellikle daha canlı, kıvrak ve neşeli bir tempoda icra edilir.",
+                usage: "Özellikle hareketli ve neşeli klasik şarkılarda ritmin canlılığını pekiştirmek için sıklıkla kullanılır.",
+                beats: [
+                    { type: "dum", label: "DÜ ÜM", duration: 2 },
+                    { type: "te",  label: "TE",    duration: 1 },
+                    { type: "ta",  label: "KA A",  duration: 2 },
+                    { type: "dum", label: "DÜ ÜM", duration: 2 },
+                    { type: "te",  label: "TE EK", duration: 2 },
+                    { type: "tek", label: "TEK",   duration: 1 }
+                ]
+            },
+            {
+                id: "cengi_harbi",
+                name: "Çeng-i Harbî",
+                timeSig: "10/8",
+                category: "Birleşik Usûl (10 Vuruş)",
+                formula: "2 Nîm Sofyân + 2 Semâî = DÜM, TEK, DÜM, TEK, DÜM, TE EK, DÜM, TEK, TEK",
+                desc: "On sekizlik birleşik usûldür; iki Nîm Sofyân ve iki Semâî'nin birleşmesinden meydana gelir. Sık ve kararlı DÜM - TEK dönüşleriyle tok ve askeri/dinamik bir tını sunar.",
+                usage: "Tarihi ve klasik repertuvarda peşrev ve semâî gibi eserlerde güçlü ve hareketli ritim dokusu oluşturmak için kullanılır.",
+                beats: [
+                    { type: "dum", label: "DÜM",   duration: 1 },
+                    { type: "tek", label: "TEK",   duration: 1 },
+                    { type: "dum", label: "DÜM",   duration: 1 },
+                    { type: "tek", label: "TEK",   duration: 1 },
+                    { type: "dum", label: "DÜM",   duration: 1 },
+                    { type: "te",  label: "TE EK", duration: 2 },
+                    { type: "dum", label: "DÜM",   duration: 1 },
+                    { type: "tek", label: "TEK",   duration: 1 },
+                    { type: "tek", label: "TEK",   duration: 1 }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. GELİŞMİŞ AKUSTİK KUDÜM SENTEZLEYİCİ
+        // ==========================================
+        class KudumSynthesizer {
+            constructor() {
+                this.ctx = null;
+                this.basePitch = 95; // Hz
+                this.soundMode = 'kudum'; // 'kudum' veya 'bendir'
+                this.masterVolume = 1.0; // Maksimum varsayılan ses
+                this.unlocked = false;
+                this.masterBus = null;
+                this.reverbNode = null;
+            }
+
+            async init() {
+                if (typeof navigator !== 'undefined' && navigator.audioSession) {
+                    try { navigator.audioSession.type = 'playback'; } catch (e) {}
+                }
+
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    this.ctx = new AudioCtx();
+                    this.setupMasterChain();
+                }
+
+                if (this.ctx.state === 'suspended') {
+                    try { await this.ctx.resume(); } catch (e) {}
+                }
+
+                if (!this.unlocked && this.ctx) {
+                    try {
+                        const silentBuffer = this.ctx.createBuffer(1, 1, 22050);
+                        const source = this.ctx.createBufferSource();
+                        source.buffer = silentBuffer;
+                        source.connect(this.ctx.destination);
+                        source.start(0);
+                        this.unlocked = true;
+                    } catch (e) {}
+                }
+            }
+
+            setupMasterChain() {
+                this.masterBus = this.ctx.createGain();
+                this.masterBus.gain.setValueAtTime(1.15, this.ctx.currentTime);
+
+                let tailNode = this.masterBus;
+
+                try {
+                    if (typeof this.ctx.createDynamicsCompressor === 'function') {
+                        const compressor = this.ctx.createDynamicsCompressor();
+                        compressor.threshold.setValueAtTime(-12, this.ctx.currentTime);
+                        compressor.knee.setValueAtTime(10, this.ctx.currentTime);
+                        compressor.ratio.setValueAtTime(4, this.ctx.currentTime);
+                        compressor.attack.setValueAtTime(0.003, this.ctx.currentTime);
+                        compressor.release.setValueAtTime(0.15, this.ctx.currentTime);
+                        tailNode.connect(compressor);
+                        tailNode = compressor;
+                    }
+                } catch (e) {}
+
+                try {
+                    if (typeof this.ctx.createConvolver === 'function') {
+                        const impulse = this.createRoomImpulse(0.45, 3.2);
+                        if (impulse) {
+                            this.reverbNode = this.ctx.createConvolver();
+                            this.reverbNode.buffer = impulse;
+                            const reverbGain = this.ctx.createGain();
+                            reverbGain.gain.setValueAtTime(0.18, this.ctx.currentTime);
+                            this.masterBus.connect(this.reverbNode);
+                            this.reverbNode.connect(reverbGain);
+                            reverbGain.connect(tailNode);
+                        }
+                    }
+                } catch (e) {}
+
+                tailNode.connect(this.ctx.destination);
+            }
+
+            createRoomImpulse(duration, decay) {
+                try {
+                    const rate = this.ctx.sampleRate || 44100;
+                    const length = Math.max(1, Math.floor(rate * duration));
+                    const channels = typeof this.ctx.createBuffer === 'function' ? 2 : 1;
+                    const impulse = this.ctx.createBuffer(channels, length, rate);
+                    for (let ch = 0; ch < channels; ch++) {
+                        const data = impulse.getChannelData(ch);
+                        for (let i = 0; i < length; i++) {
+                            const env = Math.pow(1 - i / length, decay);
+                            data[i] = (Math.random() * 2 - 1) * env;
+                        }
+                    }
+                    return impulse;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            createOutput(panValue = 0) {
+                if (!this.masterBus) this.setupMasterChain();
+                if (this.ctx && typeof this.ctx.createStereoPanner === 'function') {
+                    const panner = this.ctx.createStereoPanner();
+                    panner.pan.setValueAtTime(Math.max(-1, Math.min(1, panValue)), this.ctx.currentTime);
+                    panner.connect(this.masterBus);
+                    return panner;
+                }
+                return this.masterBus;
+            }
+
+            humanize(val, amount = 0.025) {
+                return val * (1 + (Math.random() * 2 - 1) * amount);
+            }
+
+            playStroke(type, time) {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    this.ctx = new AudioCtx();
+                    this.setupMasterChain();
+                }
+                if (this.ctx.state === 'suspended') {
+                    try { this.ctx.resume(); } catch (e) {}
+                }
+                const now = (typeof time === 'number') ? time : this.ctx.currentTime;
+
+                if (type === 'dum') this.playDum(now);
+                else if (type === 'tek') this.playTek(now);
+                else if (type === 'te' || type === 'ke') this.playTeKe(now, type);
+                else if (type === 'ta') this.playTa(now);
+            }
+
+            // DÜM: Sağ El (Büyük Kâse, +0.32 pan)
+            playDum(time) {
+                const out = this.createOutput(0.32);
+                const isBendir = this.soundMode === 'bendir';
+                const f0 = this.humanize(this.basePitch * (isBendir ? 0.72 : 1.0), 0.015);
+                const vol = this.humanize(this.masterVolume, 0.04);
+                const decay = isBendir ? 0.75 : 0.48;
+
+                const modes = isBendir
+                    ? [[1.0, 1.0, 1.0], [1.59, 0.35, 0.55], [2.14, 0.18, 0.35], [2.65, 0.08, 0.2]]
+                    : [[1.0, 1.0, 1.0], [1.59, 0.42, 0.50], [2.14, 0.25, 0.32], [2.30, 0.18, 0.28], [2.92, 0.10, 0.18]];
+
+                modes.forEach(([ratio, amp, decMult]) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    const freq = f0 * ratio;
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq * 1.45, time);
+                    osc.frequency.exponentialRampToValueAtTime(Math.max(22, freq), time + 0.045);
+
+                    const modeDur = decay * decMult;
+                    gain.gain.setValueAtTime(0.0001, time);
+                    gain.gain.linearRampToValueAtTime(Math.max(0.001, vol * amp * 0.78), time + 0.004);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, time + modeDur);
+
+                    osc.connect(gain);
+                    gain.connect(out);
+                    osc.start(time);
+                    osc.stop(time + modeDur + 0.03);
+                });
+
+                this.playFilteredNoise(time, 0.045, vol * 0.55, 420, 1.8, 'lowpass', 0.32);
+                this.playFilteredNoise(time, 0.018, vol * 0.22, 2400, 2.5, 'bandpass', 0.32);
+            }
+
+            // TEK: Sol El (Küçük Kâse, -0.32 pan)
+            playTek(time, pan = -0.32, velocity = 1.0) {
+                const out = this.createOutput(pan);
+                const isBendir = this.soundMode === 'bendir';
+                const f0 = this.humanize(this.basePitch * (isBendir ? 1.55 : 1.78), 0.02);
+                const vol = this.humanize(this.masterVolume * velocity, 0.05);
+                const decay = isBendir ? 0.30 : 0.22;
+
+                const modes = [
+                    [1.0, 0.65, 1.0],
+                    [1.59, 0.75, 0.75],
+                    [2.14, 0.50, 0.50],
+                    [2.65, 0.30, 0.30]
+                ];
+
+                modes.forEach(([ratio, amp, decMult]) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    const freq = f0 * ratio;
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq * 1.25, time);
+                    osc.frequency.exponentialRampToValueAtTime(Math.max(30, freq), time + 0.025);
+
+                    const modeDur = decay * decMult;
+                    gain.gain.setValueAtTime(0.0001, time);
+                    gain.gain.linearRampToValueAtTime(Math.max(0.001, vol * amp * 0.58), time + 0.002);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, time + modeDur);
+
+                    osc.connect(gain);
+                    gain.connect(out);
+                    osc.start(time);
+                    osc.stop(time + modeDur + 0.02);
+                });
+
+                this.playFilteredNoise(time, 0.032, vol * 0.60, 1850, 2.2, 'bandpass', pan);
+            }
+
+            // TE / KE: Sol El yumuşak dolgu vuruşları
+            playTeKe(time, subtype) {
+                const pan = subtype === 'te' ? -0.28 : -0.22;
+                const vel = subtype === 'te' ? 0.68 : 0.58;
+                this.playTek(time, pan, vel);
+            }
+
+            // TA / KA: Sağ El vurgulu ara darp (+0.26 pan)
+            playTa(time) {
+                this.playTek(time, 0.26, 0.94);
+            }
+
+            playFilteredNoise(time, duration, volume, freq, q, filterType, pan = 0) {
+                if (volume <= 0.001) return;
+                const out = this.createOutput(pan);
+                const sampleRate = this.ctx.sampleRate;
+                const bufferSize = Math.max(1, Math.floor(sampleRate * duration));
+                const buffer = this.ctx.createBuffer(1, bufferSize, sampleRate);
+                const data = buffer.getChannelData(0);
+
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+
+                const noise = this.ctx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = filterType;
+                filter.frequency.setValueAtTime(freq, time);
+                filter.Q.setValueAtTime(q, time);
+
+                const gain = this.ctx.createGain();
+                gain.gain.setValueAtTime(Math.max(0.001, volume), time);
+                gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(out);
+
+                noise.start(time);
+                noise.stop(time + duration + 0.01);
+            }
+        }
+
+        // ==========================================
+        // 3. APPLICATION STATE & SCHEDULER
+        // ==========================================
+        const synth = new KudumSynthesizer();
+
+        let isPlaying = false;
+        let bpm = 120;
+        let currentUsulIndex = 0;
+        let currentBeatIndex = 0;
+
+        let nextNoteTime = 0.0;
+        let timerID = null;
+        let drumResetTimer = null;
+        const lookahead = 25.0; // ms
+        const scheduleAheadTime = 0.12; // seconds
+
+        let tapTimes = [];
+        let wakeLock = null;
+        const STORAGE_KEY = 'kudum_metronom_ayarlar_v2';
+
+        const memoryStorage = {};
+        function safeStorageGet(key) {
+            try {
+                if (window.localStorage) {
+                    return window.localStorage.getItem(key);
+                }
+            } catch (e) {}
+            return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+        }
+        function safeStorageSet(key, value) {
+            try {
+                if (window.localStorage) {
+                    window.localStorage.setItem(key, value);
+                    return true;
+                }
+            } catch (e) {}
+            memoryStorage[key] = String(value);
+            return false;
+        }
+
+
+        const SVG_PLAY = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
+        const SVG_STOP = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>';
+
+        // DOM Elements
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+        const playText = document.getElementById('playText');
+        const bpmSlider = document.getElementById('bpmSlider');
+        const bpmValue = document.getElementById('bpmValue');
+        const bpmMinus = document.getElementById('bpmMinus');
+        const bpmPlus = document.getElementById('bpmPlus');
+        const usulSelect = document.getElementById('usulSelect');
+        const beatsContainer = document.getElementById('beatsContainer');
+        const usulCategory = document.getElementById('usulCategory');
+        const usulTitle = document.getElementById('usulTitle');
+        const timeSigDisplay = document.getElementById('timeSigDisplay');
+        const infoUsulName = document.getElementById('infoUsulName');
+        const infoUsulDesc = document.getElementById('infoUsulDesc');
+        const infoUsulFormula = document.getElementById('infoUsulFormula');
+        const infoUsulUsage = document.getElementById('infoUsulUsage');
+        const tapTempoBtn = document.getElementById('tapTempoBtn');
+        const tempoSpeedText = document.getElementById('tempoSpeedText');
+        const infoBtn = document.getElementById('infoBtn');
+        const infoModal = document.getElementById('infoModal');
+        const closeModal = document.getElementById('closeModal');
+        const soundKudum = document.getElementById('soundKudum');
+        const soundBendir = document.getElementById('soundBendir');
+
+        // Kâse DOM Elemanları
+        const leftDrumBowl = document.getElementById('leftDrumBowl');
+        const rightDrumBowl = document.getElementById('rightDrumBowl');
+        const leftDrumStroke = document.getElementById('leftDrumStroke');
+        const rightDrumStroke = document.getElementById('rightDrumStroke');
+
+        function getHandForStroke(type) {
+            return (type === 'dum' || type === 'ta') ? 'right' : 'left';
+        }
+
+        function triggerDrumVisual(type, label) {
+            const hand = getHandForStroke(type);
+
+            leftDrumBowl.classList.remove('drum-hit-left-tek', 'drum-hit-left-te');
+            rightDrumBowl.classList.remove('drum-hit-right-dum', 'drum-hit-right-ta');
+
+            if (hand === 'right') {
+                rightDrumStroke.textContent = label;
+                leftDrumStroke.textContent = '—';
+                rightDrumBowl.classList.add(type === 'dum' ? 'drum-hit-right-dum' : 'drum-hit-right-ta');
+            } else {
+                leftDrumStroke.textContent = label;
+                rightDrumStroke.textContent = '—';
+                leftDrumBowl.classList.add(type === 'tek' ? 'drum-hit-left-tek' : 'drum-hit-left-te');
+            }
+
+            clearTimeout(drumResetTimer);
+            drumResetTimer = setTimeout(() => {
+                leftDrumBowl.classList.remove('drum-hit-left-tek', 'drum-hit-left-te');
+                rightDrumBowl.classList.remove('drum-hit-right-dum', 'drum-hit-right-ta');
+            }, 180);
+        }
+
+        // ==========================================
+        // SCREEN WAKE LOCK
+        // ==========================================
+        async function requestWakeLock() {
+            if ('wakeLock' in navigator) {
+                try {
+                    wakeLock = await navigator.wakeLock.request('screen');
+                    wakeLock.addEventListener('release', () => {
+                        wakeLock = null;
+                    });
+                } catch (e) {}
+            }
+        }
+
+        async function releaseWakeLock() {
+            if (wakeLock) {
+                try {
+                    await wakeLock.release();
+                } catch (e) {}
+                wakeLock = null;
+            }
+        }
+
+        // ==========================================
+        // LOCALSTORAGE AYAR KAYDETME & YÜKLEME
+        // ==========================================
+        function saveSettings() {
+            try {
+                const data = {
+                    usulIndex: currentUsulIndex,
+                    bpm: bpm,
+                    soundMode: synth.soundMode
+                };
+                safeStorageSet(STORAGE_KEY, JSON.stringify(data));
+            } catch (e) {}
+        }
+
+        function loadSettings() {
+            try {
+                const raw = safeStorageGet(STORAGE_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+
+                if (typeof data.usulIndex === 'number' && data.usulIndex >= 0 && data.usulIndex < USULLER.length) {
+                    currentUsulIndex = data.usulIndex;
+                    usulSelect.value = currentUsulIndex;
+                }
+                if (typeof data.bpm === 'number' && data.bpm >= 30 && data.bpm <= 300) {
+                    bpm = data.bpm;
+                    bpmSlider.value = bpm;
+                    bpmValue.textContent = bpm;
+                }
+                if (data.soundMode === 'bendir' || data.soundMode === 'kudum') {
+                    synth.soundMode = data.soundMode;
+                    if (data.soundMode === 'bendir') {
+                        soundBendir.classList.add('active');
+                        soundKudum.classList.remove('active');
+                    } else {
+                        soundKudum.classList.add('active');
+                        soundBendir.classList.remove('active');
+                    }
+                }
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // ÇEVRİMDIŞI PWA & ANA EKRAN İKONU
+        // ==========================================
+        function initAppIconsAndManifest() {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 180;
+                canvas.height = 180;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = '#0c0a09';
+                ctx.fillRect(0, 0, 180, 180);
+
+                const grad = ctx.createLinearGradient(20, 160, 160, 20);
+                grad.addColorStop(0, '#b45309');
+                grad.addColorStop(1, '#f59e0b');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(90, 90, 72, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = '#0c0a09';
+                ctx.lineWidth = 6;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                ctx.beginPath();
+                ctx.ellipse(62, 74, 22, 9, 0, 0, Math.PI * 2);
+                ctx.moveTo(40, 74);
+                ctx.quadraticCurveTo(42, 114, 62, 114);
+                ctx.quadraticCurveTo(82, 114, 84, 74);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.ellipse(116, 72, 26, 10, 0, 0, Math.PI * 2);
+                ctx.moveTo(90, 72);
+                ctx.quadraticCurveTo(92, 118, 116, 118);
+                ctx.quadraticCurveTo(140, 118, 142, 72);
+                ctx.stroke();
+
+                const pngUrl = canvas.toDataURL('image/png');
+                const appleIcon = document.getElementById('appleTouchIcon');
+                const appIcon = document.getElementById('appIcon');
+                if (appleIcon) appleIcon.href = pngUrl;
+                if (appIcon) appIcon.href = pngUrl;
+
+                const manifest = {
+                    name: 'Meşk Usul',
+                    short_name: 'Meşk Usul',
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: '#0c0a09',
+                    theme_color: '#0c0a09',
+                    icons: [
+                        { src: pngUrl, sizes: '180x180', type: 'image/png' }
+                    ]
+                };
+                const manifestEl = document.getElementById('webManifest');
+                if (manifestEl) {
+                    manifestEl.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+                }
+            } catch (e) {}
+        }
+
+        function handleFirstGesture() {
+            synth.init();
+            if (synth.unlocked) {
+                document.removeEventListener('touchstart', handleFirstGesture);
+                document.removeEventListener('touchend', handleFirstGesture);
+                document.removeEventListener('pointerdown', handleFirstGesture);
+                document.removeEventListener('click', handleFirstGesture);
+            }
+        }
+        document.addEventListener('touchstart', handleFirstGesture, { passive: true });
+        document.addEventListener('touchend', handleFirstGesture, { passive: true });
+        document.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+        document.addEventListener('click', handleFirstGesture, { passive: true });
+
+        function initUsulOptions() {
+            usulSelect.innerHTML = '';
+            USULLER.forEach((usul, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx;
+                opt.textContent = `${usul.category} - ${usul.name} (${usul.timeSig})`;
+                usulSelect.appendChild(opt);
+            });
+        }
+
+        function renderBeats() {
+            const usul = USULLER[currentUsulIndex];
+            usulCategory.textContent = usul.category;
+            usulTitle.textContent = usul.name;
+            timeSigDisplay.textContent = usul.timeSig;
+            infoUsulName.textContent = `${usul.name} Usûlü Hakkında`;
+            infoUsulDesc.textContent = usul.desc;
+            infoUsulFormula.textContent = usul.formula;
+            infoUsulUsage.textContent = usul.usage;
+
+            beatsContainer.innerHTML = '';
+
+            usul.beats.forEach((beat, idx) => {
+                const block = document.createElement('div');
+                block.id = `beat-box-${idx}`;
+
+                let strokeClass = 'stroke-te';
+                if (beat.type === 'dum') strokeClass = 'stroke-dum';
+                else if (beat.type === 'tek') strokeClass = 'stroke-tek';
+                else if (beat.type === 'ta') strokeClass = 'stroke-ta';
+
+                const isRight = getHandForStroke(beat.type) === 'right';
+                const handText = isRight ? 'SAĞ' : 'SOL';
+                const handClass = isRight ? 'hand-right' : 'hand-left';
+
+                block.className = `beat-box ${strokeClass}`;
+                block.innerHTML = `
+                    <div class="beat-top-row">
+                        <span class="beat-num">#${idx + 1}</span>
+                        <span class="hand-badge ${handClass}">${handText}</span>
+                    </div>
+                    <span class="beat-label">${beat.label}</span>
+                `;
+
+                beatsContainer.appendChild(block);
+            });
+        }
+
+        function highlightBeat(beatIdx) {
+            const usul = USULLER[currentUsulIndex];
+            usul.beats.forEach((_, idx) => {
+                const el = document.getElementById(`beat-box-${idx}`);
+                if (el) {
+                    el.classList.remove('active-beat-dum', 'active-beat-tek', 'active-beat-te', 'active-beat-ta');
+                }
+            });
+
+            const currentEl = document.getElementById(`beat-box-${beatIdx}`);
+            const stroke = usul.beats[beatIdx];
+            if (currentEl && stroke) {
+                const type = stroke.type;
+                if (type === 'dum') currentEl.classList.add('active-beat-dum');
+                else if (type === 'tek') currentEl.classList.add('active-beat-tek');
+                else if (type === 'ta') currentEl.classList.add('active-beat-ta');
+                else currentEl.classList.add('active-beat-te');
+
+                triggerDrumVisual(type, stroke.label);
+            }
+        }
+
+        function updateTempoText() {
+            if (bpm < 70) tempoSpeedText.textContent = 'Ağır (Ağıran)';
+            else if (bpm < 110) tempoSpeedText.textContent = 'Orta (Yürükçe)';
+            else if (bpm < 150) tempoSpeedText.textContent = 'Yürük (Hızlı)';
+            else tempoSpeedText.textContent = 'Çok Hızlı (Çabuk)';
+        }
+
+        function nextNote() {
+            const usul = USULLER[currentUsulIndex];
+            const currentBeat = usul.beats[currentBeatIndex];
+            const secondsPerBeat = 60.0 / bpm;
+
+            nextNoteTime += secondsPerBeat * currentBeat.duration;
+
+            currentBeatIndex++;
+            if (currentBeatIndex >= usul.beats.length) {
+                currentBeatIndex = 0;
+            }
+        }
+
+        function scheduleNote(beatIdx, time) {
+            const usul = USULLER[currentUsulIndex];
+            const stroke = usul.beats[beatIdx];
+            if (!stroke) return;
+
+            synth.playStroke(stroke.type, time);
+
+            const drawTime = Math.max(0, (time - synth.ctx.currentTime) * 1000);
+            setTimeout(() => {
+                if (isPlaying) {
+                    requestAnimationFrame(() => highlightBeat(beatIdx));
+                }
+            }, drawTime);
+        }
+
+        function scheduler() {
+            if (!isPlaying || !synth.ctx) return;
+
+            if (nextNoteTime < synth.ctx.currentTime - 0.1) {
+                nextNoteTime = synth.ctx.currentTime + 0.04;
+            }
+
+            while (nextNoteTime < synth.ctx.currentTime + scheduleAheadTime) {
+                scheduleNote(currentBeatIndex, nextNoteTime);
+                nextNote();
+            }
+
+            timerID = setTimeout(scheduler, lookahead);
+        }
+
+        async function togglePlay() {
+            await synth.init();
+            isPlaying = !isPlaying;
+
+            if (isPlaying) {
+                currentBeatIndex = 0;
+                nextNoteTime = synth.ctx.currentTime + 0.05;
+                scheduler();
+                requestWakeLock();
+
+                playBtn.classList.add('is-playing');
+                playIcon.innerHTML = SVG_STOP;
+                playText.textContent = 'DURDUR';
+            } else {
+                clearTimeout(timerID);
+                releaseWakeLock();
+
+                playBtn.classList.remove('is-playing');
+                playIcon.innerHTML = SVG_PLAY;
+                playText.textContent = 'BAŞLAT';
+
+                leftDrumStroke.textContent = '—';
+                rightDrumStroke.textContent = '—';
+                leftDrumBowl.classList.remove('drum-hit-left-tek', 'drum-hit-left-te');
+                rightDrumBowl.classList.remove('drum-hit-right-dum', 'drum-hit-right-ta');
+
+                const usul = USULLER[currentUsulIndex];
+                usul.beats.forEach((_, idx) => {
+                    const el = document.getElementById(`beat-box-${idx}`);
+                    if (el) el.classList.remove('active-beat-dum', 'active-beat-tek', 'active-beat-te', 'active-beat-ta');
+                });
+            }
+        }
+
+        // ==========================================
+        // 4. EVENT LISTENERS
+        // ==========================================
+        function bootApp() {
+            if (window.__kudumBooted) return;
+            window.__kudumBooted = true;
+            try { initAppIconsAndManifest(); } catch (e) {}
+            try { initUsulOptions(); } catch (e) {}
+            try { loadSettings(); } catch (e) {}
+            try { renderBeats(); } catch (e) {}
+            try { updateTempoText(); } catch (e) {}
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootApp);
+        } else {
+            bootApp();
+        }
+        window.addEventListener('load', bootApp);
+
+        window.addEventListener('DOMContentLoaded', () => {
+
+            playBtn.addEventListener('click', togglePlay);
+
+            // Kâselere tıklayarak manuel sağ/sol el denemesi
+            rightDrumBowl.addEventListener('click', async () => {
+                await synth.init();
+                synth.playStroke('dum');
+                triggerDrumVisual('dum', 'DÜM');
+            });
+
+            leftDrumBowl.addEventListener('click', async () => {
+                await synth.init();
+                synth.playStroke('tek');
+                triggerDrumVisual('tek', 'TEK');
+            });
+
+            usulSelect.addEventListener('change', (e) => {
+                currentUsulIndex = parseInt(e.target.value, 10);
+                currentBeatIndex = 0;
+                renderBeats();
+                saveSettings();
+            });
+
+            bpmSlider.addEventListener('input', (e) => {
+                bpm = parseInt(e.target.value, 10);
+                bpmValue.textContent = bpm;
+                updateTempoText();
+                saveSettings();
+            });
+
+            bpmMinus.addEventListener('click', () => {
+                if (bpm > 30) {
+                    bpm--;
+                    bpmSlider.value = bpm;
+                    bpmValue.textContent = bpm;
+                    updateTempoText();
+                    saveSettings();
+                }
+            });
+
+            bpmPlus.addEventListener('click', () => {
+                if (bpm < 300) {
+                    bpm++;
+                    bpmSlider.value = bpm;
+                    bpmValue.textContent = bpm;
+                    updateTempoText();
+                    saveSettings();
+                }
+            });
+
+            document.querySelectorAll('.tempo-preset').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    bpm = parseInt(btn.dataset.bpm, 10);
+                    bpmSlider.value = bpm;
+                    bpmValue.textContent = bpm;
+                    updateTempoText();
+                    saveSettings();
+                });
+            });
+
+            tapTempoBtn.addEventListener('click', () => {
+                const now = performance.now();
+                tapTimes.push(now);
+
+                if (tapTimes.length > 4) {
+                    tapTimes.shift();
+                }
+
+                if (tapTimes.length > 1) {
+                    const intervals = [];
+                    for (let i = 1; i < tapTimes.length; i++) {
+                        intervals.push(tapTimes[i] - tapTimes[i - 1]);
+                    }
+                    const avgInterval = intervals.reduce((a, b) => a + b, 0) / intervals.length;
+                    const calculatedBpm = Math.round(60000 / avgInterval);
+
+                    if (calculatedBpm >= 30 && calculatedBpm <= 300) {
+                        bpm = calculatedBpm;
+                        bpmSlider.value = bpm;
+                        bpmValue.textContent = bpm;
+                        updateTempoText();
+                        saveSettings();
+                    }
+                }
+            });
+
+            soundKudum.addEventListener('click', () => {
+                synth.soundMode = 'kudum';
+                soundKudum.classList.add('active');
+                soundBendir.classList.remove('active');
+                saveSettings();
+            });
+
+            soundBendir.addEventListener('click', () => {
+                synth.soundMode = 'bendir';
+                soundBendir.classList.add('active');
+                soundKudum.classList.remove('active');
+                saveSettings();
+            });
+
+            infoBtn.addEventListener('click', () => infoModal.classList.remove('hidden'));
+            closeModal.addEventListener('click', () => infoModal.classList.add('hidden'));
+            infoModal.addEventListener('click', (e) => {
+                if (e.target === infoModal) infoModal.classList.add('hidden');
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'SELECT') {
+                    e.preventDefault();
+                    togglePlay();
+                }
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) {
+                    if (synth.ctx && synth.ctx.state === 'suspended') {
+                        synth.ctx.resume().catch(() => {});
+                    }
+                    if (isPlaying) {
+                        requestWakeLock();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

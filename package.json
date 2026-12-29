@@ -1,0 +1,13 @@
+{
+  "name": "mesk-usul",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Meşk Usul - Türk Müziği Kudüm ve Usul Metronomu",
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
